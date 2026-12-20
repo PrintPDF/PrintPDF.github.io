@@ -18,7 +18,7 @@ body {
 }
 
 .carousel-section {
-    margin-bottom: 32px;
+    margin-bottom: 8px;
     border-radius: 20px;
     overflow: hidden;
     background: transparent;
@@ -51,7 +51,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 20px;
-    padding: 14px 20px;
+    padding: 8px 20px;
     background: transparent;
     border-top: none;
 }
@@ -80,7 +80,7 @@ body {
 
 .download-section {
     text-align: center;
-    margin: 32px 0 36px;
+    margin: 16px 0 36px;
 }
 
 .download-btn {
@@ -164,19 +164,21 @@ body {
     color: #1e4a7a;
 }
 
-.known-issues {
-    list-style: none;
-    padding: 0;
+/* 使用说明卡片：横跨整行，获得更大阅读区域 */
+.instructions-card {
+    grid-column: 1 / -1;
 }
 
-.known-issues li {
-    padding: 8px 0;
-    border-bottom: 1px dashed #e3eef9;
-    color: #1e293b;
-}
+/* 宽屏下使用说明双栏排版 */
+@media (min-width: 900px) {
+    .instructions-card .instructions ol {
+        column-count: 2;
+        column-gap: 40px;
+    }
 
-.known-issues li:last-child {
-    border-bottom: none;
+    .instructions-card .instructions li {
+        break-inside: avoid;
+    }
 }
 
 .page-footer {
